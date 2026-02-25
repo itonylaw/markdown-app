@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 Markdown 預覽器 (重構版)</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.0/github-markdown.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="editor-container">
+        <button id="clear-btn" class="btn">🗑️ 清空草稿</button>
+        <textarea id="editor" placeholder="在這裡輸入 Markdown，系統會自動為您存檔..."></textarea>
+    </div>
+
+    <div id="preview-container">
+        <button id="pdf-btn" class="btn">📥 匯出 PDF</button>
+        <button id="copy-btn" class="btn">📋 複製 HTML</button>
+        <div id="preview" class="markdown-body"></div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
