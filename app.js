@@ -4,6 +4,42 @@ const preview = document.getElementById('preview');
 const copyBtn = document.getElementById('copy-btn');
 const clearBtn = document.getElementById('clear-btn');
 const pdfBtn = document.getElementById('pdf-btn');
+const resizer = document.getElementById('resizer');
+const editorContainer = document.getElementById('editor-container');
+
+// 手機版上下分隔條拖曳功能
+let isResizing = false;
+
+function startResize(clientY) {
+    isResizing = true;
+    document.body.style.userSelect = 'none';
+    document.body.style.cursor = 'row-resize';
+}
+
+function doResize(clientY) {
+    if (!isResizing) return;
+    const containerTop = document.body.getBoundingClientRect().top;
+    const newHeight = clientY - containerTop;
+    const minHeight = 80;
+    const maxHeight = window.innerHeight - 80 - resizer.offsetHeight;
+    editorContainer.style.flex = `0 0 ${Math.min(Math.max(newHeight, minHeight), maxHeight)}px`;
+}
+
+function stopResize() {
+    isResizing = false;
+    document.body.style.userSelect = '';
+    document.body.style.cursor = '';
+}
+
+// 滑鼠事件
+resizer.addEventListener('mousedown', (e) => { startResize(e.clientY); e.preventDefault(); });
+document.addEventListener('mousemove', (e) => doResize(e.clientY));
+document.addEventListener('mouseup', stopResize);
+
+// 觸控事件
+resizer.addEventListener('touchstart', (e) => { startResize(e.touches[0].clientY); }, { passive: true });
+document.addEventListener('touchmove', (e) => { if (isResizing) { doResize(e.touches[0].clientY); e.preventDefault(); } }, { passive: false });
+document.addEventListener('touchend', stopResize);
 
 // 2. 初始化讀取存檔
 const savedDraft = localStorage.getItem('md_draft');
